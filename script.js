@@ -1,25 +1,40 @@
 const myLibrary = [];
 
-function Book(id, title, author, numberOfPages, isRead) {
-    if (!new.target) {
-        throw "Error";
-    }
-    else {
+// function Book(id, title, author, numberOfPages, isRead) {
+//     if (!new.target) {
+//         throw "Error";
+//     }
+//     else {
+//         this.id = id;
+//         this.author = author;
+//         this.title = title;
+//         this.numberOfPages = numberOfPages;
+//         this.isRead = isRead;
+//     }
+// };
+
+// Book.prototype.toggleRead = function() {
+//     this.isRead = !this.isRead;
+// };
+
+
+class Book {
+    constructor(id, title, author, numberOfPages, isRead) {
         this.id = id;
         this.author = author;
         this.title = title;
         this.numberOfPages = numberOfPages;
         this.isRead = isRead;
     }
-};
 
-Book.prototype.toggleRead = function() {
-    this.isRead = !this.isRead;
-};
+    toggleRead() {
+        this.isRead = !this.isRead;
+    }
+}
 
 function addBookToLibrary(author, title, numberOfPages, isRead) {
     let id = crypto.randomUUID();
-    let newBook = new Book(id, author, title, numberOfPages, isRead);
+    let newBook = new Book(id, title, author, numberOfPages, isRead);
     myLibrary.push(newBook);
 };
 
