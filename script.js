@@ -1,4 +1,12 @@
+const addNewBookBtn = document.querySelector("#new-book-btn");
+const bookDialog = document.querySelector("#book-dialog");
+const bookForm = document.querySelector("#book-form");
+const formSubmitBtn = document.querySelector("#form-submit-btn");
+const titleInput = document.querySelector("#title");
+const authorInput = document.querySelector("#author");
+const numberOfPagesInput = document.querySelector("#numberOfPages");
 const myLibrary = [];
+
 
 // function Book(id, title, author, numberOfPages, isRead) {
 //     if (!new.target) {
@@ -89,17 +97,24 @@ function displayBooks() {
 
 
 
-const addNewBookBtn = document.querySelector("#new-book-btn");
-const bookDialog = document.querySelector("#book-dialog");
-const bookForm = document.querySelector("#book-form");
-const formSubmitBtn = document.querySelector("#form-submit-btn");
+
 addNewBookBtn.addEventListener("click", () => {
     bookDialog.showModal();
 });
 
 bookForm.addEventListener("submit", (event) => {
-    event.preventDefault();
+
+    validateTitle();
+    validateAuthor();
+    validatePages();
     
+    if(!bookForm.checkValidity()) {
+        event.preventDefault();
+        bookForm.reportValidity();
+        return;
+    }
+    
+    event.preventDefault();
     const selectedRead = document.querySelector('input[name="isRead"]:checked');
     if (!selectedRead) return;
     
@@ -114,6 +129,39 @@ bookForm.addEventListener("submit", (event) => {
     bookForm.reset();
     bookDialog.close();
 });
+
+function validateTitle() {
+    if(titleInput.validity.valueMissing) {
+        titleInput.setCustomValidity("The title must be filled!");
+    }
+    else {
+        titleInput.setCustomValidity("");
+    }
+}
+
+function validateAuthor() {
+    if(authorInput.validity.valueMissing) {
+        authorInput.setCustomValidity("The author must be filled!");
+    }
+    else {
+        authorInput.setCustomValidity("");
+    }
+}
+
+function validatePages() {
+    if(numberOfPagesInput.validity.valueMissing) {
+        numberOfPagesInput.setCustomValidity("Number of pages must be filled!");
+    }
+    else {
+        numberOfPagesInput.setCustomValidity("");
+    }
+}
+
+titleInput.addEventListener("input", validateTitle);
+
+authorInput.addEventListener("input", validateAuthor);
+
+numberOfPagesInput.addEventListener("input", validatePages);
 
 addBookToLibrary('The Hobbit', 'J.R.R. Tolkien', 295, false);
 addBookToLibrary('Atomic Habits', 'James Clear', 320, true);
